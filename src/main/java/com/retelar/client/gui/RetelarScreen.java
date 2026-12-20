@@ -9,12 +9,12 @@ import net.minecraft.network.chat.Component;
 
 public class RetelarScreen extends Screen {
 
-    private double hitboxSize = 0.6;
-    private int range = 3;
+    public static double hitboxSize = 0.6;
+    public static int range = 3;
 
-    private boolean hitboxEnabled = false;
-    private boolean autoTotem = false;
-    private boolean elytraAssist = false;
+    public static boolean hitboxEnabled = false;
+    public static boolean autoTotem = false;
+    public static boolean elytraAssist = false;
 
     public RetelarScreen() {
         super(Component.literal("RETELAR CLIENT"));
@@ -27,24 +27,28 @@ public class RetelarScreen extends Screen {
         int y = height / 2 - 90;
 
         addRenderableWidget(Button.builder(
-            Component.literal("HITBOX: " + (hitboxEnabled ? "ON" : "OFF")),
+            Component.literal("HITBOX: " +
+                (hitboxEnabled ? "ON" : "OFF")),
             b -> {
                 hitboxEnabled = !hitboxEnabled;
                 b.setMessage(Component.literal(
-                    "HITBOX: " + (hitboxEnabled ? "ON" : "OFF")
+                    "HITBOX: " +
+                    (hitboxEnabled ? "ON" : "OFF")
                 ));
             }
         ).bounds(x, y, 220, 20).build());
 
         addRenderableWidget(new AbstractSliderButton(
             x, y + 25, 220, 20,
-            Component.literal("Hitbox: " + String.format("%.1f", hitboxSize)),
+            Component.literal("Hitbox: " +
+                String.format("%.1f", hitboxSize)),
             (hitboxSize - 0.6) / 2.4
         ) {
             @Override
             protected void updateMessage() {
                 setMessage(Component.literal(
-                    "Hitbox: " + String.format("%.1f", hitboxSize)
+                    "Hitbox: " +
+                    String.format("%.1f", hitboxSize)
                 ));
             }
 
@@ -61,7 +65,9 @@ public class RetelarScreen extends Screen {
         ) {
             @Override
             protected void updateMessage() {
-                setMessage(Component.literal("Range: " + range + " blocks"));
+                setMessage(Component.literal(
+                    "Range: " + range + " blocks"
+                ));
             }
 
             @Override
@@ -71,21 +77,25 @@ public class RetelarScreen extends Screen {
         });
 
         addRenderableWidget(Button.builder(
-            Component.literal("AUTO TOTEM: OFF"),
+            Component.literal("AUTO TOTEM: " +
+                (autoTotem ? "ON" : "OFF")),
             b -> {
                 autoTotem = !autoTotem;
                 b.setMessage(Component.literal(
-                    "AUTO TOTEM: " + (autoTotem ? "ON" : "OFF")
+                    "AUTO TOTEM: " +
+                    (autoTotem ? "ON" : "OFF")
                 ));
             }
         ).bounds(x, y + 75, 220, 20).build());
 
         addRenderableWidget(Button.builder(
-            Component.literal("ELYTRA ASSIST: OFF"),
+            Component.literal("ELYTRA ASSIST: " +
+                (elytraAssist ? "ON" : "OFF")),
             b -> {
                 elytraAssist = !elytraAssist;
                 b.setMessage(Component.literal(
-                    "ELYTRA ASSIST: " + (elytraAssist ? "ON" : "OFF")
+                    "ELYTRA ASSIST: " +
+                    (elytraAssist ? "ON" : "OFF")
                 ));
             }
         ).bounds(x, y + 100, 220, 20).build());
