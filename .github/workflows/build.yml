@@ -1,3 +1,4 @@
+
 name: Build RETELAR CLIENT
 
 on:
@@ -15,7 +16,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Java 21
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,9 +25,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14.3'
+          gradle-version: '9.2.1'
 
-      - name: Build
+      - name: Build RETELAR
         run: gradle build --no-daemon
 
       - name: Upload JAR
@@ -34,3 +35,4 @@ jobs:
         with:
           name: RETELAR-CLIENT-1.21.11
           path: build/libs/*.jar
+          if-no-files-found: error
