@@ -1,3 +1,4 @@
+
 package com.retelar.client;
 
 import com.retelar.client.gui.RetelarScreen;
@@ -5,12 +6,10 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.glfw.GLFW;
 
-public class RetelarClient implements ClientModInitializer {
+public final class RetelarClient implements ClientModInitializer {
 
     private static KeyMapping openMenuKey;
 
@@ -32,9 +31,7 @@ public class RetelarClient implements ClientModInitializer {
 
                 if (client.screen == null) {
                     client.setScreen(new RetelarScreen());
-                }
-
-                else if (client.screen instanceof RetelarScreen) {
+                } else if (client.screen instanceof RetelarScreen) {
                     client.setScreen(null);
                 }
             }
